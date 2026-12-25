@@ -1,0 +1,86 @@
+/* DIAR Signature Motion System — progressive enhancement */
+:root{
+  --motion-fast:160ms;
+  --motion-base:320ms;
+  --motion-slow:680ms;
+  --motion-ease:cubic-bezier(.22,1,.36,1);
+  --motion-spring:cubic-bezier(.2,.85,.25,1.18);
+}
+html{scroll-behavior:smooth}
+body{--scroll-progress:0}
+body:after{
+  content:"";position:fixed;z-index:9999;inset:0 auto auto 0;height:3px;width:calc(var(--scroll-progress,0)*1%);
+  background:linear-gradient(90deg,var(--red,#e9543b),var(--lime,#d9f06b));
+  transform-origin:left;pointer-events:none;opacity:.9
+}
+:where(a,button,input,select,textarea,[role="button"]){transition:color var(--motion-fast) ease,background-color var(--motion-fast) ease,border-color var(--motion-fast) ease,box-shadow var(--motion-base) var(--motion-ease),transform var(--motion-base) var(--motion-ease)}
+:where(a,button,[role="button"]):focus-visible{outline:3px solid var(--lime,#d9f06b);outline-offset:4px}
+body.motion-ready .hero-copy > *{animation:diarHeroIn .78s var(--motion-ease) both}
+body.motion-ready .hero-copy > *:nth-child(1){animation-delay:80ms}
+body.motion-ready .hero-copy > *:nth-child(2){animation-delay:170ms}
+body.motion-ready .hero-copy > *:nth-child(3){animation-delay:290ms}
+body.motion-ready .hero-copy > *:nth-child(4){animation-delay:390ms}
+body.motion-ready .hero-visual{animation:diarHeroVisual 1.15s var(--motion-ease) both;animation-delay:160ms}
+body.motion-ready .brand-symbol{animation:diarBrandSettle .85s var(--motion-spring) both}
+@keyframes diarHeroIn{from{opacity:0;transform:translate3d(0,24px,0);clip-path:inset(0 0 30% 0)}to{opacity:1;transform:translate3d(0,0,0);clip-path:inset(0)}}
+@keyframes diarHeroVisual{from{opacity:0;transform:translate3d(-20px,16px,0) scale(.965);filter:blur(8px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@keyframes diarBrandSettle{0%{transform:rotate(-12deg) scale(.72);opacity:0}70%{transform:rotate(3deg) scale(1.06)}100%{transform:rotate(0) scale(1);opacity:1}}
+/* Scroll reveals are only enabled after JS successfully initializes. */
+.motion-ready .motion-reveal{opacity:0;transform:translate3d(0,26px,0);transition:opacity .72s var(--motion-ease),transform .82s var(--motion-ease);transition-delay:var(--motion-delay,0ms);will-change:opacity,transform}
+.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,0);will-change:auto}
+.motion-ready .motion-reveal[data-motion="left"]{transform:translate3d(-26px,0,0)}
+.motion-ready .motion-reveal[data-motion="right"]{transform:translate3d(26px,0,0)}
+.motion-ready .motion-reveal[data-motion="left"].is-visible,.motion-ready .motion-reveal[data-motion="right"].is-visible{transform:translate3d(0,0,0)}
+/* Product cards: tactile, restrained and image-led. */
+.product-card,.showcase-card,.stat-card,.quick-action,.tip-card,.panel,.visit-card{
+  transform:translateZ(0);backface-visibility:hidden
+}
+.product-card{transition:transform .42s var(--motion-ease),box-shadow .42s var(--motion-ease),border-color .3s ease;transform-origin:center bottom}
+.product-card .product-image,.product-card .product-media,.product-card img,.showcase-card img{
+  transition:transform .8s var(--motion-ease),filter .55s ease,clip-path .65s var(--motion-ease);
+  will-change:auto
+}
+@media (hover:hover) and (pointer:fine){
+ .product-card:hover{transform:translate3d(0,-7px,0);box-shadow:0 22px 42px rgba(23,39,70,.14);z-index:2}
+ .product-card:hover img{transform:scale(1.045);filter:saturate(1.08)}
+ .showcase-card{transition:transform .5s var(--motion-ease),box-shadow .5s var(--motion-ease)}
+ .showcase-card:hover{transform:translateY(-5px)}
+ .showcase-card:hover img{transform:scale(1.035)}
+ .quick-action:hover,.stat-card:hover{transform:translateY(-3px)}
+}
+.btn-main:active,.header-order:active,.checkout:active,.btn:active,.quick-action:active{transform:scale(.975)}
+.filter{transition:background-color .25s ease,color .25s ease,transform .3s var(--motion-ease),box-shadow .3s ease}
+.filter:active{transform:scale(.94)}
+.filter.active{box-shadow:0 5px 14px rgba(23,39,70,.1)}
+/* Cart panel choreography; compatible with existing open/close classes. */
+.overlay{transition:opacity .32s ease,visibility .32s ease}
+.cart-panel{transition:transform .52s var(--motion-ease),opacity .32s ease}
+.cart-items .cart-item{animation:diarCartItemIn .4s var(--motion-ease) both}
+@keyframes diarCartItemIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+.count.bump{animation:diarCountBump .38s var(--motion-spring)}
+@keyframes diarCountBump{0%{transform:scale(1)}45%{transform:scale(1.3) rotate(-5deg)}100%{transform:scale(1)}}
+.toast{transition:opacity .25s ease,transform .35s var(--motion-ease)}
+.product-image-wrap{position:relative;overflow:hidden}
+.product-image-wrap:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(255,255,255,.2),transparent 42%);transition:opacity .35s ease}
+@media (hover:hover) and (pointer:fine){.product-card:hover .product-image-wrap:after{opacity:1}}
+.motion-pressed{filter:brightness(.98)}
+/* Admin transitions stay quick and task-focused. */
+.admin-view{animation:diarAdminViewIn .35s var(--motion-ease) both}
+@keyframes diarAdminViewIn{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.admin-tab{transition:background-color .2s ease,color .2s ease,transform .22s var(--motion-ease)}
+.admin-tab:active{transform:scale(.97)}
+.stat-card,.quick-action,.tip-card,.settings-section,.item-card,.product-row{transition:transform .3s var(--motion-ease),box-shadow .3s ease,border-color .25s ease}
+.motion-ready .panel.login{animation:diarLoginIn .7s var(--motion-ease) both}
+@keyframes diarLoginIn{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+/* No animation should block content, scrolling, or reduced-motion users. */
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .motion-ready .motion-reveal{opacity:1!important;transform:none!important;clip-path:none!important}
+ body:after{display:none}
+}
+@media (max-width:600px){
+ body.motion-ready .hero-copy > *{animation-duration:.55s}
+ .motion-ready .motion-reveal{transform:translate3d(0,16px,0)}
+ .product-card .product-image,.product-card .product-media,.product-card img{transition-duration:.35s}
+}
